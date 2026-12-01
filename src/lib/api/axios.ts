@@ -14,7 +14,6 @@ export const apiClient = axios.create({
   timeout: 15000,
 });
 
-// Request Interceptor: sisipkan Bearer token dari Zustand
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const token = useAuthStore.getState().token;
@@ -26,14 +25,12 @@ apiClient.interceptors.request.use(
   (error: AxiosError) => Promise.reject(error)
 );
 
-// Response Interceptor: tangani 401 secara global
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiErrorResponse>) => {
     const status = error.response?.status;
     const requestUrl = error.config?.url ?? '';
 
-    // Jangan paksa logout jika error berasal dari endpoint login/register
     const isAuthEndpoint =
       requestUrl.includes('/auth/login') ||
       requestUrl.includes('/auth/register');
@@ -50,7 +47,6 @@ apiClient.interceptors.response.use(
   }
 );
 
-// Helper ekstraksi pesan error yang konsisten untuk Toast / UI
 export function getApiErrorMessage(
   error: unknown,
   fallback = 'Something went wrong. Please try again.'
