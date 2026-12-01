@@ -17,3 +17,10 @@ export function formatOrderDate(dateString?: string): string {
 
   return `${day} ${month} ${year}, ${hours}:${minutes}`;
 }
+
+export function formatDistance(distance?: number | null): string {
+  if (distance === undefined || distance === null || Number.isNaN(distance)) {
+    return '';
+  }
+  return `${Number(distance).toFixed(1)} km`;
+}
