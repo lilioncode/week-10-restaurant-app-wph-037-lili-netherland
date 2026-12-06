@@ -23,7 +23,7 @@ export function HomeHero() {
     <section className='relative w-full min-h-[540px] md:min-h-[620px] flex items-center justify-center overflow-hidden bg-neutral-950'>
       {/* Hero Background */}
       <Image
-        src='/assets/hero-burger.jpg'
+        src='/assets/hero-burger.png'
         alt='Explore Culinary Experiences'
         fill
         priority
