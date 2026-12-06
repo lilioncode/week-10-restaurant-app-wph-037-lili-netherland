@@ -25,7 +25,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
       {/* Banner Kiri */}
       <div className='hidden lg:block relative min-h-screen bg-neutral-950 overflow-hidden'>
         <Image
-          src='/assets/auth-burger.jpg'
+          src='/assets/auth-burger.png'
           alt='Delicious burger'
           fill
           priority
