@@ -49,7 +49,6 @@ export function CategoryContent() {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const isAuthenticated = hasHydrated && Boolean(token);
 
-  // Baca seluruh filter dari URL
   const q = searchParams.get('q') ?? '';
   const mode = searchParams.get('mode') ?? '';
   const category = searchParams.get('category') ?? '';
@@ -63,7 +62,6 @@ export function CategoryContent() {
   const [searchInput, setSearchInput] = useState(q);
   const [prevQ, setPrevQ] = useState(q);
 
-  // Sinkronkan input pencarian saat parameter URL q berubah (misalnya saat Reset atau Back browser)
   if (q !== prevQ) {
     setPrevQ(q);
     setSearchInput(q);
@@ -116,7 +114,6 @@ export function CategoryContent() {
     updateUrlParams({ q: searchInput.trim() || null }, true);
   };
 
-  // Tentukan sumber query aktif
   const isSearchMode = Boolean(q.trim());
   const isNearbyMode = !isSearchMode && distance === 'nearby';
   const isBestSellerMode =
@@ -156,7 +153,6 @@ export function CategoryContent() {
     isGeneralListMode
   );
 
-  // Gabungkan hasil + terapkan penyaringan klien untuk mode search/bestseller/nearby jika filter rating/harga aktif
   const rawRestaurants = useMemo(() => {
     if (isSearchMode) return searchQuery.data?.restaurants ?? [];
     if (isNearbyMode) return nearbyQuery.data?.restaurants ?? [];
