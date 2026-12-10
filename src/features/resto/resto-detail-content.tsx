@@ -59,10 +59,7 @@ export function RestoDetailContent({ restoId }: RestoDetailContentProps) {
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const isAuthenticated = hasHydrated && Boolean(token);
 
-  const detailQuery = useRestoDetail(restoId, {
-    limitMenu: 100,
-    limitReview: 50,
-  });
+  const detailQuery = useRestoDetail(restoId);
   const cartQuery = useCart();
 
   const addToCart = useAddToCart();
