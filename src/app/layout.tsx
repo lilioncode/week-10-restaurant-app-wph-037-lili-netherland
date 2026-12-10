@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={nunito.variable}>
+    <html lang='id' data-scroll-behavior='smooth' className={nunito.variable}>
       <body className='min-h-screen bg-background font-sans text-foreground antialiased'>
         <Providers>{children}</Providers>
       </body>
