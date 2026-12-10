@@ -60,6 +60,7 @@ export function CheckoutContent() {
   const [pendingItemId, setPendingItemId] = useState<number | null>(null);
 
   const user = useAuthStore((state) => state.user);
+  const hasHydrated = useAuthStore((state) => state._hasHydrated);
   const deliveryInfo = useUiStore((state) => state.deliveryInfo);
   const setDeliveryInfo = useUiStore((state) => state.setDeliveryInfo);
 
@@ -187,7 +188,7 @@ export function CheckoutContent() {
     );
   };
 
-  if (cartQuery.isLoading) {
+  if (!hasHydrated || cartQuery.isLoading) {
     return <PageLoader label='Preparing checkout...' />;
   }
 

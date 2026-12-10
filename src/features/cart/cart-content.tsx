@@ -33,10 +33,13 @@ import {
   useUpdateCartItem,
 } from '@/lib/query';
 import { formatRupiah } from '@/lib/utils';
+import { useAuthStore } from '@/stores/auth';
 
 export function CartContent() {
   const [pendingItemId, setPendingItemId] = useState<number | null>(null);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
+
+  const hasHydrated = useAuthStore((state) => state._hasHydrated);
 
   const cartQuery = useCart();
   const updateCartItem = useUpdateCartItem();
@@ -79,7 +82,7 @@ export function CartContent() {
     });
   };
 
-  if (cartQuery.isLoading) {
+  if (!hasHydrated || cartQuery.isLoading) {
     return <PageLoader label='Loading your cart...' />;
   }
 
